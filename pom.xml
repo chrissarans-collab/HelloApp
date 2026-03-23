@@ -54,7 +54,7 @@
                     <mainClass>HelloApp</mainClass>
                     <!-- Default argument if none provided -->
                     <arguments>
-                        <argument>World</argument>
+                        <argument>Saran</argument>
                     </arguments>
                 </configuration>
             </plugin>
