@@ -1,52 +1,68 @@
 /**
- * UC 5: Display "Hello" with Multiple Command-Line Arguments using Enhanced For Loop
- * or Default Message - The application should accept multiple names as
- * command-line arguments and display a personalized greeting for each user using
- * an enhanced for loop. If no names are provided, it should display "Hello, World!".
+ * HelloApp - UC6 - Display "Hello" with Multiple Command-Line Arguments using
+ * substring to Remove Trailing Delimiter
+ *
+ * UC 6: The application should accept multiple names as command-line arguments
+ * and display a personalized greeting for each user. It uses substring to
+ * remove the trailing delimiter (comma and space).
  *
  * Usage: java HelloApp [name1] [name2] ... [nameN]
  * - If names are provided, it will display "Hello, [Name1], [Name2], ...!" to the console.
  * - If no names are provided, it will display "Hello, World!"
  *
  * @author Developer Name
- * @version 5.0
+ * @version 6.0
  * @since UC1
  */
 
 /*
- // Key Concepts for HelloApp UC5:
- // 1. Command-line Arguments: Accessing multiple user inputs via args[] parameter
- // 2. Array Iteration: Using enhanced for loop to traverse all arguments
- // 3. Enhanced For Loop: Simplifies iteration over arrays without manual index management
- // 4. StringBuilder: Efficiently building a string in a loop without creating multiple immutable string objects
- // 5. Default Values: Providing a fallback when no arguments are provided
- // 6. String Concatenation: Building the final greeting message
+ // Key Concepts for HelloApp UC6:
 
- // Sample Code for HelloApp UC5:
+ // 1. Enhanced For Loop:
+ //    A simplified way to iterate over arrays without using an index.
+
+ // 2. StringBuilder:
+ //    Used to efficiently build strings without creating multiple immutable objects.
+
+ // 3. String Manipulation:
+ //    Using methods like substring() to modify strings after building them.
+
+ // 4. Trailing Character Removal:
+ //    Removing unwanted characters (like ", ") from the end of a string.
+
+ // 5. String Length:
+ //    Using length() to determine the size of the string and trim it correctly.
+
+ // Sample Code for HelloApp UC6:
+
  // StringBuilder nameBuilder = new StringBuilder();
- // boolean first = true;
 
  // for (String name : args) {
- //     if (!first) {
- //         nameBuilder.append(", ");
- //     }
- //     nameBuilder.append(name);
- //     first = false;
+ //     nameBuilder.append(name).append(", ");
  // }
+
+ // String name = "World";
+
+ // if (nameBuilder.length() > 0) {
+ //     name = nameBuilder.substring(0, nameBuilder.length() - 2); // remove last ", "
+ // }
+
+ // System.out.println("Hello, " + name + "!");
 */
- 
- public class HelloApp {
+
+public class HelloApp {
     public static void main(String[] args) {
         if (args.length == 0) {
             System.out.println("Hello, World!");
             return;
         }
-        StringBuilder names = new StringBuilder();
+        StringBuilder nameBuilder = new StringBuilder();
         for (String name : args) {
-            if (names.length() > 0) {
-                names.append(", "); 
-            }
-            names.append(name);
+            nameBuilder.append(name).append(", ");
+        }
+        String names = "";
+        if (nameBuilder.length() > 0) {
+            names = nameBuilder.substring(0, nameBuilder.length() - 2);
         }
         System.out.println("Hello, " + names + "!");
     }
