@@ -1,69 +1,61 @@
-/**
- * HelloApp - UC6 - Display "Hello" with Multiple Command-Line Arguments using
- * substring to Remove Trailing Delimiter
+ /**
+ * HelloApp - UC7 - Display "Hello" with Multiple Command-Line Arguments using
+ * String.join() Method or Default Message
  *
- * UC 6: The application should accept multiple names as command-line arguments
- * and display a personalized greeting for each user. It uses substring to
- * remove the trailing delimiter (comma and space).
+ * UC 7: The application should accept multiple names as command-line arguments
+ * and display a personalized greeting using the String.join() method.
+ * If no names are provided, it should display "Hello, World!".
  *
  * Usage: java HelloApp [name1] [name2] ... [nameN]
  * - If names are provided, it will display "Hello, [Name1], [Name2], ...!" to the console.
  * - If no names are provided, it will display "Hello, World!"
  *
  * @author Developer Name
- * @version 6.0
+ * @version 7.0
  * @since UC1
  */
 
 /*
- // Key Concepts for HelloApp UC6:
+ // Key Concepts for HelloApp UC7:
 
- // 1. Enhanced For Loop:
- //    A simplified way to iterate over arrays without using an index.
+ // 1. String.join() Method:
+ //    A built-in method used to concatenate multiple strings with a delimiter.
 
- // 2. StringBuilder:
- //    Used to efficiently build strings without creating multiple immutable objects.
+ // 2. Command-line Arguments:
+ //    Accessing user input via args[] parameter.
 
- // 3. String Manipulation:
- //    Using methods like substring() to modify strings after building them.
+ // 3. Conditional Statements:
+ //    Using if to check whether arguments are provided.
 
- // 4. Trailing Character Removal:
- //    Removing unwanted characters (like ", ") from the end of a string.
+ // 4. Boolean Logic:
+ //    Controlling program flow based on conditions.
 
- // 5. String Length:
- //    Using length() to determine the size of the string and trim it correctly.
+ // 5. Array Length:
+ //    Checking args.length to determine if inputs exist.
 
- // Sample Code for HelloApp UC6:
+ // 6. Code Simplification:
+ //    Reducing complexity by using built-in methods instead of manual loops.
 
- // StringBuilder nameBuilder = new StringBuilder();
+ // 7. Readability and Maintainability:
+ //    Writing cleaner and shorter code that is easy to understand.
 
- // for (String name : args) {
- //     nameBuilder.append(name).append(", ");
+ // Sample Code for HelloApp UC7:
+
+ // String names = "World";
+
+ // if (args.length > 0) {
+ //     names = String.join(", ", args);
  // }
 
- // String name = "World";
-
- // if (nameBuilder.length() > 0) {
- //     name = nameBuilder.substring(0, nameBuilder.length() - 2); // remove last ", "
- // }
-
- // System.out.println("Hello, " + name + "!");
+ // System.out.println("Hello, " + names + "!");
 */
-
 public class HelloApp {
     public static void main(String[] args) {
         if (args.length == 0) {
             System.out.println("Hello, World!");
-            return;
+        } else {
+            String names = String.join(", ", args);
+            System.out.println("Hello, " + names + "!");
         }
-        StringBuilder nameBuilder = new StringBuilder();
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-        }
-        String names = "";
-        if (nameBuilder.length() > 0) {
-            names = nameBuilder.substring(0, nameBuilder.length() - 2);
-        }
-        System.out.println("Hello, " + names + "!");
     }
 }
