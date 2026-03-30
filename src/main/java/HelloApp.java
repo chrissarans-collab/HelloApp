@@ -1,23 +1,53 @@
+ /**
+ * HelloApp - UC4 - A simple Java application that greets multiple users by name if
+ * provided as command-line arguments, or defaults to greeting "World" if no names are given.
+ *
+ * Greet Multiple Users - The application should accept multiple names as command-line
+ * arguments and display a personalized greeting for each user.
+ * Usage: java HelloAppUC4 [name1] [name2] ... [nameN]
+ * - If names are provided, it will display "Hello, [Name1], [Name2], ...!"
+ * - If no names are provided, it will display "Hello, World!"
+ *
+ * @author Developer Name
+ * @version 4.0
+ * @since UC1
+ */
+
+/*
+ // Key Concepts for HelloAppUC4:
+ // 1. Default Values: Providing a fallback value when no input is given
+ // 2. Command-line Arguments: Accessing user input via args[] parameter
+ // 3. Conditional Statements: Using if to check conditions
+ // 4. Boolean Logic: Using logical conditions to control flow
+ // 5. Array Length: Checking the number of command-line arguments
+ // 6. StringBuilder: Efficiently building a string from multiple parts
+ // 7. Looping Constructs: Using for loops to iterate through command-line arguments
+ // 8. String Concatenation: Joining multiple strings with a delimiter (comma and space)
+
+ // Code Snippet for HelloApp UC4:
+ // StringBuilder nameBuilder = new StringBuilder();
+ // for (int i = 0; i < args.length; i++) {
+ //     nameBuilder.append(args[i]);
+ //     if (i < args.length - 1) {
+ //         nameBuilder.append(", ");
+ //     }
+ // }
+ // name = nameBuilder.toString(); // Use the provided names
+*/
+ 
  public class HelloApp {
     public static void main(String[] args) {
-
-        // If no arguments
         if (args.length == 0) {
-            System.out.println("Hello World");
-        } else {
-            // Print all names
-            System.out.print("Hello ");
-            
-            for (int i = 0; i < args.length; i++) {
-                System.out.print(args[i]);
-
-                // Add comma except last name
-                if (i < args.length - 1) {
-                    System.out.print(", ");
-                }
-            }
-
-            System.out.println("!");
+            System.out.println("Hello, World!");
+            return;
         }
+        StringBuilder names = new StringBuilder();
+        for (String name : args) {
+            if (names.length() > 0) {
+                names.append(", "); 
+            }
+            names.append(name);
+        }
+        System.out.println("Hello, " + names + "!");
     }
 }
